@@ -2,6 +2,10 @@
 
 Notable functional changes to Activity Map Shell are listed here.
 
+## 2026-12-07 — Standardized Updates & Diagnostics Settings
+
+- Added `@devcentr/app-essentials/electron` and `@dev-centr/configui-web/react` (`UpdatesDiagnosticsModal`) with SHA-256 verified update checks/installs, install-channel detection, rotating diagnostics logs, redacted debug info clipboard copy/dump export, and external log openers.
+
 ## 2026-10-06 — antora-dark-mode and lockfile sync
 
 - Replaced retired `antora-dark-theme` with `antora-dark-mode` `^1.4.5` (Default UI overlay via `supplemental_files`).

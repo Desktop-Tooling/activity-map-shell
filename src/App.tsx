@@ -21,6 +21,7 @@ import { SuperblockNode, type SuperblockData } from './SuperblockNode';
 import { MapContext } from './MapContext';
 import { ServicesStrip, getWindowFromDrop, type WindowInfo } from './ServicesStrip';
 import { TopBar } from './TopBar';
+import { UpdatesDiagnosticsModal } from './UpdatesDiagnosticsModal';
 import JSON5 from 'json5';
 
 const ROOT_ID = 'root';
@@ -133,6 +134,7 @@ function FlowWithContext() {
   const [firstApp, setFirstApp] = useState<{ name: string } | null>(null);
   const [dragState, setDragState] = useState<{ nodeId: string; position: { x: number; y: number }; data: ProcessBlockData } | null>(null);
   const [screenConfigOpen, setScreenConfigOpen] = useState(false);
+  const [updatesDiagnosticsOpen, setUpdatesDiagnosticsOpen] = useState(false);
   const [displayInfo, setDisplayInfo] = useState<{ index: number; isPrimary: boolean } | null>(null);
   const [openLauncherForNodeId, setOpenLauncherForNodeId] = useState<string | null>(null);
   const flowWrapperRef = useRef<HTMLDivElement>(null);
@@ -482,6 +484,18 @@ function FlowWithContext() {
           onScreenConfigClick={() => setScreenConfigOpen((o) => !o)}
           screenConfigOpen={screenConfigOpen}
         />
+        <button
+          type="button"
+          className="app-launcher-close"
+          style={{ position: 'fixed', top: 8, right: 140, zIndex: 40 }}
+          onClick={() => setUpdatesDiagnosticsOpen(true)}
+          title="Settings — Updates & Diagnostics"
+        >
+          Updates &amp; Diagnostics
+        </button>
+        {updatesDiagnosticsOpen && (
+          <UpdatesDiagnosticsModal onClose={() => setUpdatesDiagnosticsOpen(false)} />
+        )}
         {screenConfigOpen && (
           <ScreenConfigPanel onClose={() => setScreenConfigOpen(false)} />
         )}

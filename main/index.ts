@@ -60,7 +60,27 @@ function createWindow() {
   win.on('closed', () => { mainWindow = null; });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(async () => {
+  createWindow();
+  try {
+    const dynImport = new Function('specifier', 'return import(specifier)') as (
+      specifier: string
+    ) => Promise<{
+      initElectronAppEssentials: (electron: unknown, opts: Record<string, unknown>) => unknown;
+    }>;
+    const { initElectronAppEssentials } = await dynImport('@devcentr/app-essentials/electron');
+    const electronMod = require('electron');
+    initElectronAppEssentials(electronMod, {
+      appId: 'activity-map-shell',
+      appName: 'Activity Map',
+      version: electronMod.app.getVersion?.() || '1.0.0',
+      repoSlug: 'Desktop-Tooling/activity-map-shell',
+      toolkit: 'Electron / React 19',
+    });
+  } catch (err) {
+    console.warn('app-essentials init warning:', err);
+  }
+});
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 app.on('activate', () => { if (mainWindow === null) createWindow(); });
 
