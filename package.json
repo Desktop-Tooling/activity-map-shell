@@ -20,7 +20,7 @@
     "@dev-centr/configui-web": "github:dev-centr/configui-binders#2be7284245137d4a9c719438a5b51108e50aac6e&path:/web",
     "@devcentr/app-essentials": "github:dev-centr/app-essentials#b2efb6c4157d5a69f3e7a8de5c2042338f1320aa",
     "@xyflow/react": "^12.10.1",
-    "electron": "^40.8.0",
+    "electron": "^42.11.16",
     "json5": "^2.2.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
